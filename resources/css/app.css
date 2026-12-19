@@ -1,0 +1,281 @@
+@import "bootstrap";
+body {
+    font-family: 'Inter', sans-serif !important;
+    -webkit-font-smoothing: antialiased; /* Yazıların daha pürüzsüz görünmesini sağlar */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Başlıkların daha vurgulu durması için */
+h1, h2, h3, .navbar-brand {
+    font-weight: 800; /* Daha kalın ve güçlü durur */
+    letter-spacing: -0.02em; /* Harf aralarını hafif daraltarak modern bir hava verir */
+}
+.hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1486006396113-ad7301fd0942?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+ .navbar-logo {
+    height: 80px;
+    margin-left: 20px;       /* Logonun yüksekliğini buradan ayarlayabilirsin */
+    width: 250px;        /* Oranı korur */
+    object-fit: contain;
+}
+
+.navbar-brand {
+    padding-left:0;
+    margin-right: auto; 
+}
+.navbar .container {
+    padding-left:0;
+}
+/* Navbar içindeki liste noktalarını ve alt çizgileri temizler */
+.navbar-nav {
+    list-style: none !important;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Butonlar ve linkler arasına manuel nefes aldırmak için */
+.navbar-nav .nav-item + .nav-item {
+    margin-left: 15px; 
+}
+
+/* Mobilde logonun boyutunu biraz küçültmek istersen */
+@media (max-width: 768px) {
+    .navbar-logo {
+        height: 40px;
+    }
+}       
+/* Yan yana dizilimi sağlayan ana kapsayıcı */
+.price-container {
+    display: flex;             /* Yan yana getirir */
+    align-items: center;       /* Dikeyde ortalar */
+    justify-content: center;    /* Yatayda ortalar (kartın ortasında durması için) */
+    gap: 10px;                 /* Aralarındaki boşluk */
+    margin: 10px 0;
+}
+/* Ana Kapsayıcı */
+.category-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Kategori Butonu */
+.category-btn {
+    background-color: #333;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Gizli Menü (Başlangıçta kapalı) */
+.category-menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* Butonun hemen altından başlar */
+    left: 0;
+    background-color: white;
+    min-width: 250px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 10px 0;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+.category-menu.show {
+    display:block;
+    animation: fadeIn 0.2s ease-in;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+.category-menu li {
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* Linklerin Görünümü */
+.category-menu li a {
+    color: #333;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between; /* Yazı solda ok sağda */
+    align-items: center;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+
+/* Eski Fiyat */
+.card-old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Yeni Fiyat */
+.card-price {
+    color: #e63946;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Sarı İndirim Kutusu */
+.discount-badge {
+    background-color: #ffeb3b;
+    color: #000;
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    line-height: 1;
+    border-radius: 3px;
+    text-align: left;
+}
+/* Okların genel kapsayıcısı için dışarı taşma ayarı */
+.carousel {
+    overflow: visible; /* Okların dışarıda görünmesi için bu şart */
+}
+
+.carousel-control-prev {
+    left: -60px; /* Resmi kapatmaması için sola ittik */
+}
+
+.carousel-control-next {
+    right: -60px; /* Resmi kapatmaması için sağa ittik */
+}
+
+/* Okların arka planı ve şekli (daha belirgin olması için) */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 45px;
+    height: 45px;
+    background-color: #f8f9fa; /* Hafif gri/beyaz arka plan */
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1; /* Her zaman görünür olsun dersen */
+}
+
+/* Ok ikonlarının rengini siyah yapalım (beyaz arka planda görünsün diye) */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1); /* İkon rengini siyaha çevirir */
+}
+
+/* Üzerine gelince Shell Sarısı yapalım */
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background-color: #ffce00;
+    border-color: #ffce00;
+}
+/* Ürün resminin çerçevesi */
+.product-image-wrapper {
+    width: 100%;
+    height: 200px; /* Sabit bir yükseklik veriyoruz */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa; /* Resim gelene kadar arkası boş kalmasın */
+    overflow: hidden;
+    padding: 15px;
+}
+
+/* Resmin kendisi */
+.product-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Resmi kesmez, kutunun içine sığdırır. Beyaz boşluk kalırsa sırıtmaz */
+    transition: transform 0.3s ease;
+}
+
+/* Kartın üzerine gelince resim hafif büyüsün (Premium hissi) */
+.card:hover .product-image-wrapper img {
+    transform: scale(1.08);
+}
+
+/* Kartın kenarlarını yumuşat */
+.card.h-100 {
+    border: 1px solid #eee !important;
+    border-radius: 15px !important;
+    transition: box-shadow 0.3s ease;
+}
+
+.card.h-100:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+/* Arama kutusunun dış kapsayıcısı */
+.search-container {
+    max-width: 600px; /* Genişliği kısıtlayıp merkeze alıyoruz */
+    width: 100%;
+}
+
+/* Giriş alanı (Input) */
+.search-input {
+    height: 50px; /* Uzunluğu (yüksekliği) artırdık */
+    border-radius: 25px 0 0 25px !important; /* Sol tarafı tam oval yapar */
+    padding-left: 25px; /* Yazının içeriden başlaması için */
+    border: 2px solid #eee;
+    font-size: 16px;
+}
+
+/* Ara butonu */
+/* "ARA" butonuna bu sınıfı (search-button) verdiğinden emin ol */
+.search-button {
+    height: 50px !important; /* Yükseklik input ile eşitlenir */
+    padding: 0 25px !important;
+    background-color: #ffce00 !important;
+    border: none !important;
+    font-weight: bold;
+    
+    /* Sağ tarafı tam oval yapmak için bu iki satır kritik */
+    border-top-right-radius: 25px !important;
+    border-bottom-right-radius: 25px !important;
+    
+    /* Sol tarafı inputa bitişik kalsın diye sıfırlıyoruz */
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    letter-spacing:  2px;
+    text-transform: uppercase;
+}
+
+.search-button:hover {
+    background-color: #e6b800;
+    transform: scale(1.02);
+}
+.search-input:focus {
+    border-color: #ffce00;
+    box-shadow: 0 0 0 0.2rem rgba(255,206,0,0.25);
+}
+.btn-outline-shell-red {
+    color: #d32f2f !important; /* Shell Kırmızısı yazı */
+    border: 5px solid #d32f2f !important; /* Kırmızı çerçeve */
+    background-color: transparent;
+    border-radius: 50px !important; /* Diğerleriyle aynı ovallik */
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-shell-red:hover {
+    background-color: #d32f2f !important; /* Üzerine gelince içi dolsun */
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+
+
+
