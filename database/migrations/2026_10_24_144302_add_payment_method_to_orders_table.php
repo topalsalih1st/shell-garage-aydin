@@ -12,15 +12,18 @@ return new class extends Migration
     public function up()
     {
     Schema::table('orders', function (Blueprint $table) {
-        // havale, kapida_odeme vs. için sütun açıyoruz, varsayılanı 'havale' yapabilirsin
-        $table->string('payment_method')->default('havale')->after('total_amount');
+        if (!Schema::hasColumn('orders', 'payment_method')) {
+            $table->string('payment_method')->default('havale')->after('total_amount');
+        }
     });
     }
 
     public function down()
     {
     Schema::table('orders', function (Blueprint $table) {
-        $table->dropColumn('payment_method');
+        if (Schema::hasColumn('orders', 'payment_method')) {
+            $table->dropColumn('payment_method');
+        }
     });
     }
 };

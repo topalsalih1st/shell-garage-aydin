@@ -23,7 +23,6 @@ class Product extends Model
         "lead",
         "description",
         "slug",
-        "stock",
         "is_active"
     ];
 
